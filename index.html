@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>八色彩虹瓶 · 医柏龄生命健康管理中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #0A0B0F; --bg-2: #08090D; --surface: #14161C;
+  --line: rgba(255,255,255,.08); --text: #F2F0EC; --muted: #9A958C; --faint: #6B6660;
+  --c-red:    #E8443C; --c-orange: #F28C28; --c-yellow: #E8C528; --c-green:  #3DB86A;
+  --c-cyan:   #2BB8A8; --c-blue:   #3A7BD5; --c-purple: #8B5CF6; --c-gold:   #D4A535;
+  --grad: linear-gradient(110deg, #E8443C, #F28C28 20%, #E8C528 40%, #3DB86A 55%, #2BB8A8 70%, #3A7BD5 82%, #8B5CF6 92%, #D4A535);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --serif: "Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans: "Sora","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:#F28C28;color:#1a0e0a}
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 12% 8%,rgba(232,68,60,.08),transparent 55%),
+    radial-gradient(110% 70% at 88% 18%,rgba(212,165,53,.06),transparent 55%),
+    radial-gradient(140% 100% at 50% 110%,rgba(139,92,246,.05),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2))}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:50;background:var(--grad)}
+nav.dots{position:fixed;right:clamp(12px,2.4vw,30px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px}
+nav.dots a{width:11px;height:11px;border-radius:50%;border:1px solid var(--faint);background:transparent;transition:.4s var(--ease);position:relative;text-decoration:none}
+nav.dots a[data-c="red"]{border-color:var(--c-red)} nav.dots a[data-c="orange"]{border-color:var(--c-orange)}
+nav.dots a[data-c="yellow"]{border-color:var(--c-yellow)} nav.dots a[data-c="green"]{border-color:var(--c-green)}
+nav.dots a[data-c="cyan"]{border-color:var(--c-cyan)} nav.dots a[data-c="blue"]{border-color:var(--c-blue)}
+nav.dots a[data-c="purple"]{border-color:var(--c-purple)} nav.dots a[data-c="gold"]{border-color:var(--c-gold)}
+nav.dots a.active{transform:scale(1.4)}
+nav.dots a[data-c="red"].active{background:var(--c-red)} nav.dots a[data-c="orange"].active{background:var(--c-orange)}
+nav.dots a[data-c="yellow"].active{background:var(--c-yellow)} nav.dots a[data-c="green"].active{background:var(--c-green)}
+nav.dots a[data-c="cyan"].active{background:var(--c-cyan)} nav.dots a[data-c="blue"].active{background:var(--c-blue)}
+nav.dots a[data-c="purple"].active{background:var(--c-purple)} nav.dots a[data-c="gold"].active{background:var(--c-gold)}
+nav.dots a::after{content:attr(data-label);position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;letter-spacing:.1em;color:var(--muted);opacity:0;transition:.3s var(--ease);pointer-events:none}
+nav.dots a:hover::after{opacity:1}
+main{position:relative;z-index:2}
+section{min-height:100svh;padding:clamp(60px,10vh,120px) clamp(20px,7vw,100px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.eyebrow{font-size:clamp(11px,1.1vw,13px);letter-spacing:.42em;text-transform:uppercase;color:var(--c-orange);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--c-orange);display:inline-block}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+.sec-head{margin-bottom:clamp(30px,5vh,50px)}
+
+/* HERO */
+#hero{align-items:center;text-align:center}
+#hero .kicker{font-size:clamp(12px,1.3vw,15px);letter-spacing:.46em;color:var(--muted);text-transform:uppercase;margin-bottom:30px}
+#hero h1{font-size:clamp(40px,7vw,96px);font-weight:900}
+#hero .sub{margin-top:28px;max-width:60ch;color:var(--muted);font-size:clamp(15px,1.5vw,19px);line-height:1.75}
+.hero-rainbow{display:flex;gap:clamp(6px,1.5vw,16px);margin-top:clamp(40px,6vh,64px);justify-content:center;align-items:flex-end}
+.hero-bottle{width:clamp(36px,5vw,56px);height:clamp(80px,11vw,140px);border-radius:50% 50% 40% 40%/60% 60% 40% 40%;position:relative;cursor:pointer;transition:transform .5s var(--ease);box-shadow:0 8px 30px -8px currentColor}
+.hero-bottle::before{content:"";position:absolute;top:8%;left:25%;width:50%;height:30%;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(3px)}
+.hero-bottle:hover{transform:translateY(-12px) scale(1.05)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);margin-top:clamp(36px,5vh,52px);justify-content:center}
+.hstat{display:flex;flex-direction:column;align-items:center}
+.hstat .num{font-family:var(--serif);font-weight:900;font-size:clamp(36px,5vw,60px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.hstat .lab{margin-top:8px;font-size:12px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.hstat .lab b{display:block;font-family:var(--serif);font-size:14px;color:var(--text);letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:2px}
+
+/* BOTTLE GRID */
+#bottles .sec-head{text-align:center}
+#bottles .sec-head h2{font-size:clamp(28px,4.5vw,52px)}
+#bottles .sec-head p{color:var(--muted);font-size:clamp(14px,1.3vw,16px);max-width:56ch;margin:12px auto 0}
+.bottle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);max-width:1200px;margin:0 auto}
+.bottle-card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.5vw,32px) clamp(16px,2vw,24px);cursor:pointer;transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease);position:relative;overflow:hidden}
+.bottle-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px -20px var(--card-color)}
+.bottle-card .bottle-vis{width:clamp(50px,6vw,72px);height:clamp(90px,11vw,130px);margin:0 auto 20px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:var(--card-color);position:relative;box-shadow:0 8px 30px -8px var(--card-color);transition:transform .5s var(--ease)}
+.bottle-card:hover .bottle-vis{transform:scale(1.08)}
+.bottle-card .bottle-vis::before{content:"";position:absolute;top:8%;left:25%;width:50%;height:30%;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(4px)}
+.bottle-card .bottle-vis::after{content:"";position:absolute;top:-8px;left:35%;width:30%;height:12px;background:rgba(255,255,255,.15);border-radius:4px 4px 0 0}
+.bottle-card .b-num{font-size:11px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-bottom:6px;text-align:center}
+.bottle-card .b-name{font-family:var(--serif);font-weight:700;font-size:clamp(16px,1.8vw,20px);text-align:center;margin-bottom:6px}
+.bottle-card .b-color{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--card-color);text-align:center;margin-bottom:12px}
+.bottle-card .b-tag{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5}
+.bottle-card .b-arrow{position:absolute;bottom:16px;right:16px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--faint);transition:.4s var(--ease)}
+.bottle-card:hover .b-arrow{border-color:var(--card-color);color:var(--card-color);transform:rotate(-45deg)}
+
+/* MECHANISM SECTION */
+#mechanism .sec-head{text-align:center}
+#mechanism .sec-head h2{font-size:clamp(28px,4.5vw,52px)}
+.mech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px);max-width:1100px;margin:0 auto}
+.mech-card{background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.005));border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.5vw,32px);display:flex;gap:20px;align-items:center}
+.mech-card svg{width:80px;height:80px;flex-shrink:0}
+.mech-card .mc-info h3{font-size:18px;margin-bottom:6px}
+.mech-card .mc-info p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* COMBO SECTION */
+#combo .sec-head{text-align:center}
+#combo .sec-head h2{font-size:clamp(28px,4.5vw,52px)}
+.combo-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.combo-row{display:grid;grid-template-columns:2fr 2fr 4fr;align-items:center;gap:16px;padding:18px 24px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);transition:border-color .4s var(--ease)}
+.combo-row:hover{border-color:rgba(255,255,255,.15)}
+.combo-row .c-item{font-family:var(--serif);font-weight:700;font-size:15px}
+.combo-row .c-pair{display:flex;gap:8px;align-items:center}
+.combo-row .c-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.combo-row .c-logic{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(5,6,10,.85);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-box{background:linear-gradient(160deg,#15171E,#0E0F14);border:1px solid var(--line);border-radius:24px;max-width:720px;width:100%;max-height:85vh;overflow-y:auto;transform:scale(.92);transition:transform .4s var(--ease);position:relative}
+.modal-overlay.open .modal-box{transform:scale(1)}
+.modal-box::-webkit-scrollbar{width:6px}
+.modal-box::-webkit-scrollbar-track{background:transparent}
+.modal-box::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+.modal-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--muted);font-size:18px;cursor:pointer;transition:.3s;z-index:5;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.modal-hero{padding:40px 40px 24px;text-align:center;position:relative;overflow:hidden}
+.modal-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center top,var(--modal-color),transparent 70%);opacity:.12}
+.modal-hero .mh-bottle{width:80px;height:120px;margin:0 auto 20px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:var(--modal-color);position:relative;box-shadow:0 12px 40px -8px var(--modal-color)}
+.modal-hero .mh-bottle::before{content:"";position:absolute;top:8%;left:25%;width:50%;height:30%;border-radius:50%;background:rgba(255,255,255,.3);filter:blur(4px)}
+.modal-hero .mh-num{font-size:12px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-bottom:6px;position:relative}
+.modal-hero .mh-name{font-family:var(--serif);font-weight:900;font-size:32px;position:relative}
+.modal-hero .mh-color{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--modal-color);margin-top:6px;position:relative}
+.modal-hero .mh-tagline{margin-top:14px;font-size:15px;color:var(--muted);position:relative}
+.modal-body{padding:0 40px 40px}
+.modal-section{margin-bottom:28px}
+.modal-section h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--modal-color);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.modal-section h4::before{content:"";width:20px;height:1px;background:var(--modal-color)}
+.modal-section .ms-content{font-size:14px;color:var(--muted);line-height:1.7}
+.modal-section .ms-content b{color:var(--text)}
+.ms-rx{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:18px}
+.ms-rx .rx-line{display:flex;gap:10px;margin:6px 0;font-size:13.5px;color:var(--muted)}
+.ms-rx .rx-line .rx-num{color:var(--modal-color);font-weight:600;flex-shrink:0}
+.ms-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ms-tags .tag{font-size:12px;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted)}
+.ms-warn{background:rgba(232,68,60,.06);border:1px solid rgba(232,68,60,.2);border-radius:12px;padding:16px;font-size:13px;color:rgba(232,68,60,.8);line-height:1.6}
+.ms-mech{display:flex;gap:24px;align-items:center}
+.ms-mech svg{width:120px;height:120px;flex-shrink:0}
+.ms-mech .mech-text{flex:1}
+.ms-mech .mech-text p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* FOOTER */
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 70px;color:var(--faint);font-size:12.5px}
+footer .f-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--serif);font-size:15px;font-weight:700}
+
+@media(max-width:880px){
+  .bottle-grid{grid-template-columns:repeat(2,1fr)}
+  .mech-grid{grid-template-columns:1fr}
+  .combo-row{grid-template-columns:1fr;gap:8px}
+  nav.dots{display:none}
+}
+@media(max-width:480px){
+  .bottle-grid{grid-template-columns:1fr}
+  .modal-hero,.modal-body{padding-left:24px;padding-right:24px}
+  .ms-mech{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<!-- PASSWORD GATE -->
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#0A0B0F;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;font-family:'Sora','PingFang SC',sans-serif">
+  <div style="width:48px;height:72px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:linear-gradient(135deg,#E8443C,#F28C28,#E8C528,#3DB86A,#2BB8A8,#3A7BD5,#8B5CF6,#D4A535);box-shadow:0 8px 30px -8px rgba(232,68,60,.5)"></div>
+  <h2 style="color:#F2F0EC;font-family:'Noto Serif SC',serif;font-size:22px;font-weight:700;letter-spacing:.02em">八色彩虹瓶</h2>
+  <p style="color:#6B6660;font-size:13px;letter-spacing:.1em">请输入访问密码</p>
+  <input id="pwInput" type="password" placeholder="••••••" style="background:#14161C;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;color:#F2F0EC;font-size:16px;text-align:center;width:180px;outline:none;font-family:monospace;letter-spacing:.3em" onkeyup="if(event.key==='Enter')checkPW()">
+  <button onclick="checkPW()" style="background:linear-gradient(110deg,#E8443C,#F28C28 40%,#D4A535);color:#0A0B0F;border:none;border-radius:12px;padding:10px 32px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">进入</button>
+  <p id="pwHint" style="color:#E8443C;font-size:12px;opacity:0;transition:opacity .3s">密码错误，请重试</p>
+</div>
+<script>
+function checkPW(){
+  var v=document.getElementById("pwInput").value.trim();
+  if(v==="100100"){
+    document.getElementById("gate").style.display="none";
+    try{localStorage.setItem("rb_auth","100100");}catch(e){}
+  }else{
+    var h=document.getElementById("pwHint");h.style.opacity="1";
+    document.getElementById("pwInput").value="";
+    setTimeout(function(){h.style.opacity="0";},2000);
+  }
+}
+(function(){try{if(localStorage.getItem("rb_auth")==="100100")document.getElementById("gate").style.display="none";}catch(e){}})();
+</script>
+
+<div class="bg-mesh"></div>
+<div class="grain"></div>
+<div class="scroll-progress"></div>
+<nav class="dots">
+  <a href="#hero" data-label="概览" data-c="red"></a>
+  <a href="#bottles" data-label="八色瓶" data-c="orange"></a>
+  <a href="#mechanism" data-label="作用机制" data-c="green"></a>
+  <a href="#combo" data-label="医美联动" data-c="gold"></a>
+</nav>
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="kicker reveal">Dr.U 博士医美 × 医柏龄 · 功能型静脉营养支持</div>
+  <h1 class="reveal d1">八色<span class="grad-text">彩虹瓶</span></h1>
+  <p class="sub reveal d2">不是卖营养液——是让客户用颜色记住自己需要什么。<br>把医美从「做一次变美」升级到「长期陪伴状态变好」。<br>赤·橙·黄·绿·青·蓝·紫·金，八种颜色，八种功能，一个完整的健康管理系统。</p>
+  <div class="hero-rainbow reveal d3">
+    <div class="hero-bottle" style="background:#E8443C;color:#E8443C" onclick="openModal(0)"></div>
+    <div class="hero-bottle" style="background:#F28C28;color:#F28C28" onclick="openModal(1)"></div>
+    <div class="hero-bottle" style="background:#E8C528;color:#E8C528" onclick="openModal(2)"></div>
+    <div class="hero-bottle" style="background:#3DB86A;color:#3DB86A" onclick="openModal(3)"></div>
+    <div class="hero-bottle" style="background:#2BB8A8;color:#2BB8A8" onclick="openModal(4)"></div>
+    <div class="hero-bottle" style="background:#3A7BD5;color:#3A7BD5" onclick="openModal(5)"></div>
+    <div class="hero-bottle" style="background:#8B5CF6;color:#8B5CF6" onclick="openModal(6)"></div>
+    <div class="hero-bottle" style="background:#D4A535;color:#D4A535" onclick="openModal(7)"></div>
+  </div>
+  <div class="hero-stats reveal d4">
+    <div class="hstat"><span class="num" data-count="8">0</span><span class="lab"><b>色瓶</b>MODULES</span></div>
+    <div class="hstat"><span class="num" data-count="3">0</span><span class="lab"><b>档定价</b>TIERS</span></div>
+    <div class="hstat"><span class="num" data-count="6">0</span><span class="lab"><b>医美联动</b>COMBOS</span></div>
+    <div class="hstat"><span class="num" data-count="24">0</span><span class="lab"><b>适应症</b>INDICATIONS</span></div>
+  </div>
+</section>
+
+<!-- BOTTLE GRID -->
+<section id="bottles">
+  <div class="sec-head reveal">
+    <div class="eyebrow" style="justify-content:center">BOTTLE SYSTEM · 点击查看详情</div>
+    <h2>八色八功能 · 一瓶一记忆</h2>
+    <p>每一种颜色对应一个核心功能。客户不需要记成分名——记住颜色，就记住自己需要什么。</p>
+  </div>
+  <div class="bottle-grid" id="bottleGrid"></div>
+</section>
+
+<!-- MECHANISM -->
+<section id="mechanism">
+  <div class="sec-head reveal">
+    <div class="eyebrow" style="justify-content:center">MECHANISM · 作用机制图解</div>
+    <h2>每一瓶背后的<br>生物医学逻辑</h2>
+  </div>
+  <div class="mech-grid" id="mechGrid"></div>
+</section>
+
+<!-- COMBO -->
+<section id="combo">
+  <div class="sec-head reveal">
+    <div class="eyebrow" style="justify-content:center">COMBINATION · 医美联动方案</div>
+    <h2>不是单卖——是<br><span class="grad-text">方案化联合作战</span></h2>
+  </div>
+  <div class="combo-list reveal d1" id="comboList"></div>
+</section>
+
+</main>
+<footer>
+  <div class="f-grad">医柏龄生命健康管理中心 · Dr.U 博士医美</div>
+  <p style="margin-top:8px">八色彩虹瓶 · 处方依据721版 · 处方手册V2.3<br>本页面仅供专业医护人员参考，具体处方由执业医师面诊后确定</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hero" id="modalHero"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ===== BOTTLE DATA =====
+var bottles = [
+  {
+    num:"01", name:"气血红润瓶", color:"赤", hex:"#E8443C",
+    tagline:"调气血，促循环 — 面色红润是健康的第一信号",
+    taglineShort:"面色红润 · 加强气血",
+    desc:"通过抗氧化成分与氨基酸营养支持，改善微循环，促进组织修复。胎盘多肽方案直接促进细胞再生与盆腔微循环改善。",
+    ingredients:["抗氧化成分（谷胱甘肽）","复方氨基酸","维生素C","维生素B6","胎盘组织液（方案2）"],
+    rx:[
+      ["方案1","① 抗氧化成分 2支 + 生理盐水 50ml"],
+      ["","② 复方氨基酸 125ml + 维生素C 3支 + 维生素B6 1支"],
+      ["方案2","胎盘组织液注射"]
+    ],
+    indications:["面色暗沉/气血不足","术后恢复慢","经期不调","手脚冰凉","备孕调理"],
+    contraindication:"严重肝肾功能不全；妊娠/备孕慎用胎盘组织液方案",
+    target:"术后恢复期客户（3-5天窗口期）、气血不足/面色蜡黄、经期不调女性",
+    combo:"热玛吉/超声炮术后 → 橙+赤",
+    mechName:"微循环改善",
+    mechDesc:"抗氧化成分保护血管内皮，氨基酸提供血红蛋白合成原料，胎盘多肽促进组织修复与微循环改善。"
+  },
+  {
+    num:"02", name:"能量活力瓶", color:"橙", hex:"#F28C28",
+    tagline:"补能量，提精力 — 细胞充电宝",
+    taglineShort:"充满能量 · 加强精力",
+    desc:"细胞供能因子直接参与线粒体ATP生成，为身体细胞充电。抗氧化成分保护线粒体免受氧化损伤。",
+    ingredients:["细胞供能因子（辅酶Q10）","抗氧化成分（谷胱甘肽）","水溶性维生素群"],
+    rx:[
+      ["","① 抗氧化成分 2支 + 生理盐水 50ml"],
+      ["","② 水溶性维生素 2支 + 生理盐水 100ml"],
+      ["","③ 细胞供能因子 1支 + 生理盐水 50ml"]
+    ],
+    indications:["慢性疲劳","白天没精神","精力不足","工作压力大","医美术后体力恢复"],
+    contraindication:"G6PD缺乏症（高剂量VC溶血风险）；辅酶Q10过敏者",
+    target:"高压职场人、术后疲乏客户",
+    combo:"热玛吉/超声炮术后能量支持 → 橙+赤",
+    mechName:"线粒体供能",
+    mechDesc:"辅酶Q10是线粒体电子传递链的关键载体，直接参与ATP合成，为细胞提供能量。"
+  },
+  {
+    num:"03", name:"代谢轻盈瓶", color:"黄", hex:"#E8C528",
+    tagline:"调代谢，破平台 — 脂肪燃烧需要运载",
+    taglineShort:"脂肪的颜色 · 加强代谢",
+    desc:"脂肪代谢关键因子将长链脂肪酸运入线粒体进行β-氧化。代谢辅酶参与三羧酸循环，提升基础代谢率。",
+    ingredients:["脂肪代谢因子（左卡尼汀）","水溶性维生素群","代谢辅酶（辅酶A）"],
+    rx:[
+      ["","① 脂肪代谢因子 1支（入壶）"],
+      ["","② 水溶性维生素 2支 + 生理盐水 100ml"],
+      ["","③ 代谢辅酶 2支 + 葡萄糖 100ml"]
+    ],
+    indications:["代谢缓慢","减脂平台期","易水肿","应酬多/脂肪肝倾向"],
+    contraindication:"癫痫及癫痫病史（左卡尼汀诱发风险）；G6PD缺乏症；对辅酶A过敏者",
+    target:"减脂困难/代谢慢客户",
+    combo:"减脂/溶脂+替尔泊肽 → 黄+橙",
+    mechName:"脂肪酸β-氧化",
+    mechDesc:"左卡尼汀将长链脂肪酸运入线粒体基质，进行β-氧化产能，是脂肪燃烧的关键运输步骤。"
+  },
+  {
+    num:"04", name:"免疫舒敏瓶", color:"绿", hex:"#3DB86A",
+    tagline:"调免疫，舒敏感 — 从免疫根基调起",
+    taglineShort:"充满生机 · 加强免疫",
+    desc:"高剂量维生素C参与免疫细胞功能调节，维生素D调控免疫平衡。从免疫根基调节过敏体质。",
+    ingredients:["水溶性维生素群","高剂量维生素C","维生素B6","维生素D（肌注）"],
+    rx:[
+      ["","① 水溶性维生素 2支 + 葡萄糖 100ml"],
+      ["","② 维生素C 5支 + 维生素B6 2支 + 葡萄糖 100ml"],
+      ["","③ 维生素D 2支（肌肉注射）"]
+    ],
+    indications:["反复过敏/敏感肌","免疫力低下","术前皮肤准备","光电后敏感修复"],
+    contraindication:"G6PD缺乏症（高剂量VC溶血风险）；高钙血症（VD风险）",
+    target:"敏感肌/反复过敏客户",
+    combo:"光电嫩肤/光子术前+术后 → 绿+青",
+    mechName:"免疫调节",
+    mechDesc:"维生素C促进免疫细胞活性，维生素D调控T细胞分化，双通路调节免疫平衡，降低过敏反应。"
+  },
+  {
+    num:"05", name:"清透排毒瓶", color:"青", hex:"#2BB8A8",
+    tagline:"清体内，亮肤色 — 排毒是抗衰的第一步",
+    taglineShort:"面色铁青 · 加强排毒",
+    desc:"肝保护成分与双重抗氧化剂协同，加速体内代谢废物与毒素清除，改善肤色灰暗。",
+    ingredients:["肝保护成分（复方甘草酸苷）","抗氧化成分（谷胱甘肽）","高剂量维生素C"],
+    rx:[
+      ["","① 肝保护成分 2支 + 葡萄糖 100ml"],
+      ["","② 抗氧化成分 2支 + 生理盐水 50ml"],
+      ["","③ 维生素C 5支 + 葡萄糖 100ml"]
+    ],
+    indications:["肤色灰暗/熬夜脸","肝脏负荷大","体内毒素积累","光电项目前排毒准备"],
+    contraindication:"低钾血症/醛固酮增多症（甘草酸致假性醛固酮增多症）；G6PD缺乏症",
+    target:"熬夜/应酬/长期服药客户",
+    combo:"注射填充术后加速淤青消退、菌群移植前肠道准备 → 青+赤",
+    mechName:"肝脏解毒",
+    mechDesc:"甘草酸苷保护肝细胞膜，谷胱甘肽参与二期解毒反应，维生素C中和自由基，三重排毒通路。"
+  },
+  {
+    num:"06", name:"舒睡安神瓶", color:"蓝", hex:"#3A7BD5",
+    tagline:"调睡眠，稳神经 — 睡得好是一切修复的基础",
+    taglineShort:"安静沉稳 · 加强睡眠",
+    desc:"镁离子调节NMDA受体活性，安神氨基酸参与尿素循环与神经递质平衡，帮助进入深度睡眠。",
+    ingredients:["水溶性维生素群","硫酸镁","高剂量维生素C","安神成分（门冬氨酸鸟氨酸）"],
+    rx:[
+      ["","① 水溶性维生素 2支 + 硫酸镁 1.25g + 葡萄糖 150ml"],
+      ["","② 维生素C 5支 + 维生素B6 2支 + 葡萄糖 100ml"],
+      ["","③ 安神成分 1支 + 生理盐水 100ml"]
+    ],
+    indications:["入睡困难","半夜易醒","睡眠质量差","焦虑紧张","头痛/偏头痛"],
+    contraindication:"重症肌无力禁用（镁加重肌无力）；严重肾功能不全（镁蓄积风险）；G6PD缺乏症",
+    target:"睡眠障碍/焦虑客户",
+    combo:"荷尔蒙平衡管理 → 蓝+金",
+    mechName:"神经递质调节",
+    mechDesc:"镁离子阻断NMDA受体过度激活，降低神经兴奋性；门冬氨酸鸟氨酸参与尿素循环，改善肝性脑病相关的睡眠障碍。"
+  },
+  {
+    num:"07", name:"疏肝利胆瓶", color:"紫", hex:"#8B5CF6",
+    tagline:"疏肝气，利胆道 — 肝净=脸净",
+    taglineShort:"红到发紫 · 疏肝利胆",
+    desc:"高剂量抗氧化成分修复肝细胞，利胆因子促进胆汁排泄。肝脏解毒能力直接决定肤色清透度。",
+    ingredients:["高剂量抗氧化成分（谷胱甘肽）","水溶性维生素群","利胆因子（腺苷蛋氨酸）"],
+    rx:[
+      ["","① 抗氧化成分 3支 + 生理盐水 100ml"],
+      ["","② 水溶性维生素 2支 + 葡萄糖 100ml"],
+      ["","③ 利胆因子 0.5支 + 生理盐水 150ml"]
+    ],
+    indications:["肤色暗黄/肝斑","长期服药/肝脏负荷","酒精性肝损伤","胆囊功能减退","情绪压抑/肝郁"],
+    contraindication:"正在化疗者；双相情感障碍（腺苷蛋氨酸诱发躁狂风险）；G6PD缺乏症",
+    target:"长期服药/应酬/肝功能异常客户",
+    combo:"抗衰综合方案第一步（排毒+修复） → 紫+金",
+    mechName:"肝胆解毒",
+    mechDesc:"谷胱甘肽是肝脏最重要的抗氧化剂，腺苷蛋氨酸促进胆汁流动和肝细胞膜修复，双通路改善肝胆功能。"
+  },
+  {
+    num:"08", name:"逆龄黄金瓶", color:"金", hex:"#D4A535",
+    tagline:"细胞级逆龄 — 从源头补充NAD+，逆转生物年龄",
+    taglineShort:"黄金级抗衰 · 逆龄黄金",
+    desc:"NAD+是细胞能量代谢和DNA修复的关键辅酶。25岁后NAD+水平每10年下降约15%，补充NAD+从源头激活细胞逆龄通路。",
+    ingredients:["NAD+（烟酰胺腺嘌呤二核苷酸）","抗氧化成分（谷胱甘肽）","水溶性维生素群","高剂量维生素C"],
+    rx:[
+      ["","① 水溶性维生素 2支 + 葡萄糖 100ml"],
+      ["","② NAD+ 5支 + 生理盐水 100ml"],
+      ["","③ 抗氧化成分 2支 + 葡萄糖 50ml"],
+      ["","④ 维生素C 5支 + 葡萄糖 100ml"]
+    ],
+    indications:["整体抗衰老","细胞级修复","高净值客户年度方案","认知功能维护","NAD+水平提升"],
+    contraindication:"痛风/高尿酸血症（NAD+前体可能升高尿酸）；G6PD缺乏症",
+    target:"高净值抗衰客户（年消费10万+）、NAD+年度订阅",
+    combo:"私密抗衰+综合抗衰方案 → 金+赤",
+    mechName:"NAD+逆龄通路",
+    mechDesc:"NAD+激活Sirtuins长寿蛋白家族，参与DNA修复和线粒体功能维持；同时作为PARP的底物参与DNA损伤修复，从细胞层面逆转衰老。"
+  }
+];
+
+var combos = [
+  {item:"热玛吉/超声炮", c1:"#F28C28", c2:"#E8443C", n1:"橙", n2:"赤", logic:"细胞供能因子供能修复 + 维生素C/氨基酸促胶原合成"},
+  {item:"注射填充/玻尿酸", c1:"#E8443C", c2:"#2BB8A8", n1:"赤", n2:"青", logic:"加速淤青清除，减少术后肿胀"},
+  {item:"光电嫩肤/光子", c1:"#3DB86A", c2:"#2BB8A8", n1:"绿", n2:"青", logic:"减少敏感反应，提升皮肤修复速度"},
+  {item:"减脂/溶脂", c1:"#E8C528", c2:"#F28C28", n1:"黄", n2:"橙", logic:"提升代谢效率，配合减脂效果"},
+  {item:"私密抗衰", c1:"#D4A535", c2:"#E8443C", n1:"金", n2:"赤", logic:"细胞修复+循环支持双通路"},
+  {item:"抗衰综合方案", c1:"#8B5CF6", c2:"#D4A535", n1:"紫", n2:"金", logic:"肝胆解毒+细胞逆龄双重通路"}
+];
+
+// ===== SVG GENERATORS =====
+var svgs = {
+  // 01 赤瓶 - 微循环/毛细血管
+  red: '<svg viewBox="0 0 100 100" fill="none"><circle cx="20" cy="30" r="8" fill="#E8443C" opacity=".25"/><circle cx="50" cy="50" r="12" fill="#E8443C" opacity=".35"/><circle cx="80" cy="35" r="7" fill="#E8443C" opacity=".25"/><circle cx="35" cy="75" r="6" fill="#E8443C" opacity=".3"/><circle cx="70" cy="80" r="9" fill="#E8443C" opacity=".3"/><path d="M20 30 Q35 40 50 50 Q65 60 80 35" stroke="#E8443C" stroke-width="1.5" opacity=".4" fill="none"/><path d="M50 50 Q42 62 35 75" stroke="#E8443C" stroke-width="1.5" opacity=".4" fill="none"/><path d="M50 50 Q60 65 70 80" stroke="#E8443C" stroke-width="1.5" opacity=".4" fill="none"/><circle cx="20" cy="30" r="3" fill="#E8443C"/><circle cx="50" cy="50" r="4" fill="#E8443C"/><circle cx="80" cy="35" r="3" fill="#E8443C"/><circle cx="35" cy="75" r="2.5" fill="#E8443C"/><circle cx="70" cy="80" r="3.5" fill="#E8443C"/></svg>',
+  // 02 橙瓶 - 线粒体
+  orange: '<svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="35" ry="22" stroke="#F28C28" stroke-width="2" opacity=".5"/><ellipse cx="50" cy="50" rx="28" ry="16" stroke="#F28C28" stroke-width="1.5" opacity=".35"/><path d="M25 50 Q30 38 35 50 Q40 62 45 50 Q50 38 55 50 Q60 62 65 50 Q70 38 75 50" stroke="#F28C28" stroke-width="2" fill="none" opacity=".6"/><circle cx="50" cy="50" r="6" fill="#F28C28" opacity=".4"/><circle cx="50" cy="50" r="3" fill="#F28C28"/><line x1="50" y1="28" x2="50" y2="20" stroke="#F28C28" stroke-width="1.5" opacity=".4"/><line x1="50" y1="72" x2="50" y2="80" stroke="#F28C28" stroke-width="1.5" opacity=".4"/><line x1="22" y1="50" x2="14" y2="50" stroke="#F28C28" stroke-width="1.5" opacity=".4"/><line x1="78" y1="50" x2="86" y2="50" stroke="#F28C28" stroke-width="1.5" opacity=".4"/></svg>',
+  // 03 黄瓶 - 脂肪酸→线粒体β-氧化
+  yellow: '<svg viewBox="0 0 100 100" fill="none"><rect x="35" y="35" width="30" height="30" rx="4" stroke="#E8C528" stroke-width="2" opacity=".4"/><circle cx="50" cy="50" r="8" fill="#E8C528" opacity=".3"/><path d="M10 50 Q18 45 25 50" stroke="#E8C528" stroke-width="2" fill="none" opacity=".5"/><path d="M15 50 L25 50" stroke="#E8C528" stroke-width="2.5" opacity=".7"/><circle cx="12" cy="50" r="3" fill="#E8C528" opacity=".4"/><circle cx="18" cy="48" r="2" fill="#E8C528" opacity=".3"/><path d="M75 50 Q82 45 90 50" stroke="#E8C528" stroke-width="2" fill="none" opacity=".5"/><path d="M75 50 L85 50" stroke="#E8C528" stroke-width="2.5" opacity=".7" stroke-dasharray="3 2"/><circle cx="88" cy="50" r="2" fill="#E8C528" opacity=".4"/><text x="50" y="82" text-anchor="middle" font-size="7" fill="#E8C528" opacity=".5" font-family="monospace">β-OXIDATION</text></svg>',
+  // 04 绿瓶 - 免疫细胞
+  green: '<svg viewBox="0 0 100 100" fill="none"><circle cx="30" cy="35" r="10" stroke="#3DB86A" stroke-width="1.5" opacity=".4"/><circle cx="30" cy="35" r="5" fill="#3DB86A" opacity=".3"/><circle cx="65" cy="30" r="8" stroke="#3DB86A" stroke-width="1.5" opacity=".4"/><circle cx="65" cy="30" r="4" fill="#3DB86A" opacity=".3"/><circle cx="50" cy="65" r="12" stroke="#3DB86A" stroke-width="2" opacity=".5"/><circle cx="50" cy="65" r="6" fill="#3DB86A" opacity=".35"/><circle cx="50" cy="65" r="3" fill="#3DB86A"/><path d="M30 35 L50 65" stroke="#3DB86A" stroke-width="1" opacity=".3" stroke-dasharray="2 2"/><path d="M65 30 L50 65" stroke="#3DB86A" stroke-width="1" opacity=".3" stroke-dasharray="2 2"/><circle cx="80" cy="70" r="5" stroke="#3DB86A" stroke-width="1" opacity=".3"/><circle cx="80" cy="70" r="2.5" fill="#3DB86A" opacity=".25"/></svg>',
+  // 05 青瓶 - 肝脏解毒
+  cyan: '<svg viewBox="0 0 100 100" fill="none"><path d="M20 35 Q25 25 45 25 Q60 25 65 30 Q75 28 80 35 Q82 50 75 65 Q65 75 50 72 Q35 70 25 60 Q18 50 20 35Z" stroke="#2BB8A8" stroke-width="2" fill="#2BB8A8" fill-opacity=".08" opacity=".6"/><path d="M45 25 L45 72" stroke="#2BB8A8" stroke-width="1.5" opacity=".3"/><circle cx="38" cy="40" r="2.5" fill="#2BB8A8" opacity=".5"/><circle cx="55" cy="38" r="2" fill="#2BB8A8" opacity=".4"/><circle cx="48" cy="52" r="3" fill="#2BB8A8" opacity=".5"/><circle cx="60" cy="55" r="2" fill="#2BB8A8" opacity=".4"/><circle cx="35" cy="55" r="1.5" fill="#2BB8A8" opacity=".3"/><path d="M80 40 Q88 42 90 50" stroke="#2BB8A8" stroke-width="1.5" fill="none" opacity=".4"/><circle cx="90" cy="50" r="2" fill="#2BB8A8" opacity=".5"/></svg>',
+  // 06 蓝瓶 - 神经元/突触
+  blue: '<svg viewBox="0 0 100 100" fill="none"><circle cx="25" cy="40" r="8" stroke="#3A7BD5" stroke-width="2" opacity=".5"/><circle cx="25" cy="40" r="4" fill="#3A7BD5" opacity=".3"/><circle cx="70" cy="55" r="10" stroke="#3A7BD5" stroke-width="2" opacity=".5"/><circle cx="70" cy="55" r="5" fill="#3A7BD5" opacity=".35"/><path d="M33 40 Q50 35 60 52" stroke="#3A7BD5" stroke-width="1.5" fill="none" opacity=".4"/><path d="M33 44 Q48 50 60 58" stroke="#3A7BD5" stroke-width="1.5" fill="none" opacity=".3"/><circle cx="60" cy="52" r="2.5" fill="#3A7BD5" opacity=".6"/><circle cx="60" cy="58" r="2" fill="#3A7BD5" opacity=".5"/><path d="M25 32 L20 20" stroke="#3A7BD5" stroke-width="1" opacity=".3"/><path d="M25 48 L18 62" stroke="#3A7BD5" stroke-width="1" opacity=".3"/><path d="M70 65 L75 78" stroke="#3A7BD5" stroke-width="1" opacity=".3"/><path d="M78 55 L88 50" stroke="#3A7BD5" stroke-width="1" opacity=".3"/></svg>',
+  // 07 紫瓶 - 肝胆系统
+  purple: '<svg viewBox="0 0 100 100" fill="none"><path d="M25 30 Q20 40 22 55 Q25 68 35 72 Q50 75 60 70 Q70 65 72 50 Q70 35 60 28 Q45 25 35 27 Q28 28 25 30Z" stroke="#8B5CF6" stroke-width="2" fill="#8B5CF6" fill-opacity=".06" opacity=".5"/><ellipse cx="68" cy="62" rx="8" ry="5" stroke="#8B5CF6" stroke-width="1.5" opacity=".4"/><path d="M60 58 Q65 55 72 58" stroke="#8B5CF6" stroke-width="1.5" fill="none" opacity=".4"/><path d="M72 62 Q80 58 88 55" stroke="#8B5CF6" stroke-width="2" fill="none" opacity=".5"/><circle cx="88" cy="55" r="2" fill="#8B5CF6" opacity=".5"/><circle cx="40" cy="45" r="2" fill="#8B5CF6" opacity=".4"/><circle cx="52" cy="50" r="2.5" fill="#8B5CF6" opacity=".5"/><circle cx="45" cy="58" r="2" fill="#8B5CF6" opacity=".4"/></svg>',
+  // 08 金瓶 - DNA双螺旋+NAD+
+  gold: '<svg viewBox="0 0 100 100" fill="none"><path d="M35 15 Q50 30 65 15 Q50 30 35 45 Q50 30 65 45 Q50 30 35 60 Q50 30 65 60 Q50 30 35 75 Q50 30 65 75 Q50 30 35 90" stroke="#D4A535" stroke-width="2" fill="none" opacity=".5"/><path d="M65 15 Q50 30 35 15 Q50 30 65 45 Q50 30 35 45 Q50 30 65 60 Q50 30 35 60 Q50 30 65 75 Q50 30 35 75 Q50 30 65 90" stroke="#D4A535" stroke-width="2" fill="none" opacity=".5"/><line x1="35" y1="15" x2="65" y2="15" stroke="#D4A535" stroke-width="1" opacity=".3"/><line x1="35" y1="30" x2="65" y2="30" stroke="#D4A535" stroke-width="1" opacity=".3"/><line x1="35" y1="45" x2="65" y2="45" stroke="#D4A535" stroke-width="1" opacity=".3"/><line x1="35" y1="60" x2="65" y2="60" stroke="#D4A535" stroke-width="1" opacity=".3"/><line x1="35" y1="75" x2="65" y2="75" stroke="#D4A535" stroke-width="1" opacity=".3"/><circle cx="50" cy="30" r="3" fill="#D4A535" opacity=".6"/><circle cx="50" cy="60" r="3" fill="#D4A535" opacity=".6"/></svg>'
+};
+
+var svgKeys = ["red","orange","yellow","green","cyan","blue","purple","gold"];
+
+// ===== RENDER BOTTLE GRID =====
+var grid = document.getElementById("bottleGrid");
+bottles.forEach(function(b, i){
+  var card = document.createElement("div");
+  card.className = "bottle-card reveal";
+  card.className += i % 4 === 1 ? " d1" : i % 4 === 2 ? " d2" : i % 4 === 3 ? " d3" : "";
+  card.style.setProperty("--card-color", b.hex);
+  card.onclick = function(){ openModal(i); };
+  card.innerHTML =
+    '<div class="bottle-vis"></div>' +
+    '<div class="b-num">' + b.num + '</div>' +
+    '<div class="b-name">' + b.name + '</div>' +
+    '<div class="b-color">' + b.color + ' · COLOR</div>' +
+    '<div class="b-tag">' + b.taglineShort + '</div>' +
+    '<div class="b-arrow">→</div>';
+  grid.appendChild(card);
+});
+
+// ===== RENDER MECHANISM GRID =====
+var mechGrid = document.getElementById("mechGrid");
+bottles.forEach(function(b, i){
+  var card = document.createElement("div");
+  card.className = "mech-card reveal";
+  card.className += i % 2 === 1 ? " d1" : "";
+  card.innerHTML =
+    '<div style="color:' + b.hex + '">' + svgs[svgKeys[i]] + '</div>' +
+    '<div class="mc-info">' +
+      '<h3 style="color:' + b.hex + '">' + b.num + ' ' + b.name + '</h3>' +
+      '<p><b style="color:' + b.hex + '">' + b.mechName + '</b><br>' + b.mechDesc + '</p>' +
+    '</div>';
+  mechGrid.appendChild(card);
+});
+
+// ===== RENDER COMBO LIST =====
+var comboList = document.getElementById("comboList");
+combos.forEach(function(c, i){
+  var row = document.createElement("div");
+  row.className = "combo-row reveal";
+  row.className += i % 2 === 1 ? " d1" : "";
+  row.innerHTML =
+    '<div class="c-item">' + c.item + '</div>' +
+    '<div class="c-pair">' +
+      '<span class="c-dot" style="background:' + c.c1 + '"></span>' +
+      '<span style="font-size:13px;color:var(--muted)">' + c.n1 + '</span>' +
+      '<span style="color:var(--faint);margin:0 4px">+</span>' +
+      '<span class="c-dot" style="background:' + c.c2 + '"></span>' +
+      '<span style="font-size:13px;color:var(--muted)">' + c.n2 + '</span>' +
+    '</div>' +
+    '<div class="c-logic">' + c.logic + '</div>';
+  comboList.appendChild(row);
+});
+
+// ===== MODAL =====
+function openModal(idx){
+  var b = bottles[idx];
+  var key = svgKeys[idx];
+  var overlay = document.getElementById("modalOverlay");
+  var hero = document.getElementById("modalHero");
+  var body = document.getElementById("modalBody");
+
+  overlay.style.setProperty("--modal-color", b.hex);
+  document.getElementById("modalBox").style.setProperty("--modal-color", b.hex);
+
+  hero.innerHTML =
+    '<div class="mh-bottle"></div>' +
+    '<div class="mh-num">No. ' + b.num + '</div>' +
+    '<div class="mh-name">' + b.name + '</div>' +
+    '<div class="mh-color" style="color:' + b.hex + '">' + b.color + ' · COLOR</div>' +
+    '<div class="mh-tagline">' + b.tagline + '</div>';
+
+  var rxHtml = b.rx.map(function(r){
+    return '<div class="rx-line"><span class="rx-num">' + (r[0] || '·') + '</span><span>' + r[1] + '</span></div>';
+  }).join("");
+
+  var tagHtml = b.indications.map(function(t){
+    return '<span class="tag">' + t + '</span>';
+  }).join("");
+
+  body.innerHTML =
+    '<div class="modal-section">' +
+      '<h4>作用机制</h4>' +
+      '<div class="ms-mech">' +
+        '<div style="color:' + b.hex + '">' + svgs[key] + '</div>' +
+        '<div class="mech-text"><p><b style="color:' + b.hex + '">' + b.mechName + '</b><br>' + b.mechDesc + '</p></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="modal-section">' +
+      '<h4>功能描述</h4>' +
+      '<div class="ms-content">' + b.desc + '</div>' +
+    '</div>' +
+    '<div class="modal-section">' +
+      '<h4>核心成分</h4>' +
+      '<div class="ms-content">' + b.ingredients.map(function(ing){ return '• ' + ing; }).join('<br>') + '</div>' +
+    '</div>' +
+    '<div class="modal-section">' +
+      '<h4>适应症</h4>' +
+      '<div class="ms-tags">' + tagHtml + '</div>' +
+    '</div>' +
+    '<div class="modal-section">' +
+      '<h4>目标客群</h4>' +
+      '<div class="ms-content">' + b.target + '</div>' +
+    '</div>' +
+    '<div class="modal-section">' +
+      '<h4>医美联动</h4>' +
+      '<div class="ms-content">' + b.combo + '</div>' +
+    '</div>' +
+    '<div class="modal-section">' +
+      '<h4>禁忌症</h4>' +
+      '<div class="ms-warn">⚠ ' + b.contraindication + '</div>' +
+    '</div>';
+
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(){
+  document.getElementById("modalOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeModal();
+});
+
+// ===== SCROLL PROGRESS + REVEAL + COUNTER =====
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var progress = document.querySelector(".scroll-progress");
+  var ticking = false;
+
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(progress) progress.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  onScroll();
+
+  function runCounter(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    if(reduce){ el.textContent = target; return; }
+    var dur = 1800, start = null;
+    function step(ts){
+      if(start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var v = target * (1 - Math.pow(1 - p, 4));
+      el.textContent = Math.round(v);
+      if(p < 1) window.requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in-view");
+      var cs = e.target.querySelectorAll("[data-count]");
+      for(var i = 0; i < cs.length; i++) runCounter(cs[i]);
+      io.unobserve(e.target);
+    });
+  }, {threshold:0.12, rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(n){ io.observe(n); });
+
+  var ids = ["hero","bottles","mechanism","combo"];
+  var links = {};
+  document.querySelectorAll("nav.dots a").forEach(function(a){
+    links[a.getAttribute("href").slice(1)] = a;
+  });
+  var navIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        for(var id in links) links[id].classList.remove("active");
+        if(links[e.target.id]) links[e.target.id].classList.add("active");
+      }
+    });
+  }, {threshold:0.5});
+  ids.forEach(function(id){
+    var s = document.getElementById(id);
+    if(s) navIo.observe(s);
+  });
+})();
+</script>
+</body>
+</html>
